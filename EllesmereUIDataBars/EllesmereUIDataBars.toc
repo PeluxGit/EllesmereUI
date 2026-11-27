@@ -27,6 +27,7 @@ Blocks\Currency.lua
 Blocks\Supplies.lua
 Blocks\Crests.lua
 Blocks\ItemLevel.lua
+Blocks\EquipSets.lua
 Blocks\GreatVault.lua
 Blocks\MythicSummary.lua
 Blocks\TimePlayed.lua

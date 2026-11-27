@@ -101,7 +101,7 @@ initFrame:SetScript("OnEvent", function(self)
         profession = 120, travel = 40, micromenu = 340, currency = 90, spacer = 40,
         durability = 70, combat = 105, profession2 = 120, greatvault = 100,
         location = 140, coords = 70, crests = 160, ilvl = 70, supplies = 70,
-        bags = 50, mplussummary = 150, timeplayed = 60,
+        bags = 50, mplussummary = 150, timeplayed = 60, equipset = 120,
     }
 
     ---------------------------------------------------------------------------
@@ -3316,6 +3316,18 @@ initFrame:SetScript("OnEvent", function(self)
                           return p
                       end,
                       setValue = function(v) s.precision = v; Apply() end },
+                }
+            elseif b.type == "equipset" then
+                typeRows = {
+                    MkToggleOn("Show Icon", "showIcon", "Shows the icon of the equipped set."),
+                    { type = "slider", text = "Icon Size", min = 30, max = 100, step = 5,
+                      tooltip = "The icon's height as a share of the bar's thickness.",
+                      disabled = function() return s.showIcon == false end,
+                      disabledTooltip = "Show Icon",
+                      getValue = function() return s.iconSize or 65 end,
+                      setValue = function(v) s.iconSize = v; Apply() end },
+                    MkToggle("Show Item Level", "barIlvl", "Adds the equipped set's average item level after its name."),
+                    MkToggleOn("Item Levels in Tooltip", "showIlvl", "Lists each set's average item level in the tooltip."),
                 }
             elseif b.type == "dualspec" then
                 -- The player's own names for the two spec groups. Empty shows
